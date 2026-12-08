@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mobile Houses | World Wide Engineering &amp; Constructions</title>
-<meta name="description" content="Freedom to move, flexibility to live. Mobile houses are complete, relocatable buildings. They suit residential, commercial, tourism and temporary use, and can be moved when your plans change.">
+<meta name="description" content="Mithila Mobile House Units by WWEC: Capsule Houses, Box Houses, Urban Cabins, Wooden Cabanas, and Container Houses designed for flexible living, tourism, rentals, and workspaces.">
 <script>
   try {
     const t = localStorage.getItem('color-theme');
@@ -23,7 +23,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="/pictures/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/pictures/logo.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/pictures/logo.png">
-  
+
 <style>
   html { scroll-behavior: smooth; overflow-x: clip; }
   body { overflow-x: clip; }
@@ -38,44 +38,19 @@
   @keyframes intro { to { opacity: 1; transform: none; } }
   .orb { position: absolute; border-radius: 9999px; filter: blur(64px); pointer-events: none; animation: drift 14s ease-in-out infinite alternate; }
   @keyframes drift { to { transform: translate(40px, -30px) scale(1.15); } }
-  .float-a { animation: floaty 6s ease-in-out infinite; }
-  @keyframes floaty { 50% { transform: translateY(-10px); } }
-  .shine { position: relative; overflow: hidden; }
-  .shine::after { content: ""; position: absolute; inset: 0; transform: translateX(-120%) skewX(-20deg);
-                  background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent); animation: shine 3.5s ease-in-out infinite; }
-  @keyframes shine { 60%, 100% { transform: translateX(120%) skewX(-20deg); } }
 
   /* Scroll reveal */
   .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); transition-delay: var(--d, 0ms); }
   .reveal.in { opacity: 1; transform: none; }
-  .slide { opacity: 0; transform: translateX(var(--x, 40px)); transition: opacity .9s cubic-bezier(.16,1,.3,1) .25s, transform .9s cubic-bezier(.16,1,.3,1) .25s; }
-  .in .slide { opacity: 1; transform: none; }
 
-  /* Method images */
-  .tile img { transition: transform 1s cubic-bezier(.16,1,.3,1); }
-  .tile:hover img { transform: scale(1.08); }
-  .tile img.uncover { clip-path: inset(0 100% 0 0); transition: clip-path 1.2s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1); }
-  .tile.flip img.uncover { clip-path: inset(0 0 0 100%); }
-  .tile.in img.uncover { clip-path: inset(0); }
-
-  /* Gold rule */
-  .rule { height: 3px; width: 0; background: #f59e0b; border-radius: 9999px; transition: width 1s cubic-bezier(.16,1,.3,1) .6s; }
-  .in .rule { width: 3.5rem; }
-
-  /* Link arrow nudge */
-  .more span { display: inline-block; transition: transform .3s; }
-  .more:hover span { transform: translateX(6px); }
-
-  /* Method switcher pills */
-  .pill { transition: background .3s, color .3s, border-color .3s; }
-  .pill.on { background: var(--pill-on, #f59e0b); color: #0f172a; border-color: transparent; }
+  /* Unit images */
+  .tile img { transition: transform .9s cubic-bezier(.16,1,.3,1); }
+  .tile:hover img { transform: scale(1.06); }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
-    .word > span, .intro, .reveal, .slide { opacity: 1; transform: none; }
-    .tile img.uncover { clip-path: none; }
-    .rule { width: 3.5rem; }
+    .word > span, .intro, .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
@@ -128,6 +103,10 @@
           <svg class="icon-moon w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
           <svg class="icon-sun w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>
         </button>
+        <a href="https://portal.wwconstruct.lk" data-fund-portal target="_blank" rel="noopener noreferrer" class="fund-portal-btn hidden md:inline-flex font-semibold text-xs px-4 h-10 items-center rounded-full">
+          <span>Fund Portal</span>
+          <span aria-hidden="true">↗</span>
+        </a>
         <a href="contact.html" class="hidden sm:inline-flex bg-accent hover:bg-accentDark text-onaccent font-semibold text-sm px-5 h-10 items-center rounded-full transition">Get a Quote</a>
         <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden w-10 h-10 rounded-full border border-line flex items-center justify-center text-ink hover:border-accent transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -148,13 +127,18 @@
       <a href="professional-services.html" class="block py-2 px-3 rounded-xl text-sm text-muted hover:bg-mint hover:text-ink transition">Professional Services</a>
       <a href="development-support.html" class="block py-2 px-3 rounded-xl text-sm text-muted hover:bg-mint hover:text-ink transition">Development &amp; Support</a>
       <a href="engineering-solutions.html" class="block py-2 px-3 rounded-xl text-sm text-muted hover:bg-mint hover:text-ink transition">Engineering Solutions</a>
-      <a href="contact.html" class="mt-3 mb-1 w-full inline-flex items-center justify-center bg-accent hover:bg-accentDark text-onaccent font-semibold text-sm px-6 py-3.5 rounded-full transition shadow-sm">Get a Quote</a>
+      <a href="https://portal.wwconstruct.lk" data-fund-portal target="_blank" rel="noopener noreferrer" class="fund-portal-btn mt-3 w-full inline-flex items-center justify-center font-semibold text-sm px-6 py-3 rounded-full">
+        <span>Fund Portal</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+      <a href="contact.html" class="mt-2 mb-1 w-full inline-flex items-center justify-center bg-accent hover:bg-accentDark text-onaccent font-semibold text-sm px-6 py-3.5 rounded-full transition shadow-sm">Get a Quote</a>
     </div>
   </div>
 </header>
 
 <main>
 
+<!-- ====================== HERO ====================== -->
 <section class="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8">
   <div class="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.5rem] bg-deep text-white shadow-2xl p-6 sm:p-12 lg:p-16">
     <div class="orb -right-24 -top-24 w-72 sm:w-96 h-72 sm:h-96 bg-amber-500/25"></div>
@@ -168,49 +152,327 @@
           <span class="word" aria-hidden="true"><span style="--i:0">Mobile</span></span>
           <span class="word" aria-hidden="true"><span style="--i:1">Houses</span></span>
         </h1>
-        <p class="intro text-white/75 text-sm sm:text-lg leading-relaxed max-w-xl" style="--d:700ms">Mithila Mobile House Units are modern prefabricated mobile houses built for comfortable living and easy relocation whenever your needs change—crafted from high-quality cement concrete to resist insects, rust, and environmental damage for homes, tourism, rentals, or workspaces.</p>
+        <p class="intro text-white/75 text-sm sm:text-lg leading-relaxed max-w-xl" style="--d:700ms">
+          Mithila Mobile House Units are modern prefabricated mobile houses built for comfortable living and easy relocation whenever your needs change—crafted from high-quality cement concrete to resist insects, rust, and environmental damage for homes, tourism, rentals, or workspaces.
+        </p>
         <div class="intro flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 pt-2" style="--d:850ms">
           <a href="contact.html" class="w-full sm:w-auto text-center justify-center bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-sm px-7 py-3.5 rounded-full transition shadow-lg">Get a Quote</a>
-          <a href="constructions.html#methods" class="w-full sm:w-auto text-center justify-center bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm px-7 py-3.5 rounded-full transition backdrop-blur-md">All methods</a>
+          <a href="#unit-models" class="w-full sm:w-auto text-center justify-center bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm px-7 py-3.5 rounded-full transition backdrop-blur-md">Explore Models</a>
         </div>
       </div>
       <div class="intro lg:col-span-5" style="--d:300ms">
         <div class="overflow-hidden rounded-2xl sm:rounded-[2rem] shadow-2xl border-2 sm:border-4 border-white/10 aspect-[4/3]">
-          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=80" alt="Mobile Houses" class="w-full h-full object-cover">
+          <img src="pictures/capsulehouse1.jpg" alt="Mithila Mobile Capsule House unit" class="w-full h-full object-cover">
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ====================== OVERVIEW & KEY FEATURES ====================== -->
 <section class="max-w-7xl mx-auto px-4 sm:px-8 mt-14 sm:mt-20 reveal">
   <div class="max-w-3xl">
-    <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold leading-tight mb-3 sm:mb-4">About this method</h2>
-    <p class="text-muted text-base sm:text-lg leading-relaxed">Mobile houses are complete, relocatable buildings. They suit residential, commercial, tourism and temporary use, and can be moved when your plans change.</p>
+    <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold leading-tight mb-3 sm:mb-4">About Mithila Mobile House Units</h2>
+    <p class="text-muted text-base sm:text-lg leading-relaxed">
+      Designed for flexibility, durability, and long-term living, our mobile units allow you to live comfortably and relocate easily from one location to another—ideal for personal living, tourism, rentals, or workspace use.
+    </p>
   </div>
+
   <div class="grid md:grid-cols-2 gap-5 sm:gap-6 mt-8 sm:mt-10">
     <div class="rounded-3xl sm:rounded-[2rem] border border-line bg-surface p-6 sm:p-8">
-      <h3 class="font-display text-lg sm:text-xl font-bold mb-4">Best suited for</h3>
+      <h3 class="font-display text-lg sm:text-xl font-bold mb-4">Key Features</h3>
       <ul class="space-y-3 text-sm sm:text-base text-muted leading-relaxed">
-        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Holiday cottages and tourism stays</span></li>
-        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Site offices and temporary accommodation</span></li>
-        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Small shops, kiosks and commercial units</span></li>
-        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Homes on land you may leave or expand later</span></li>
+        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Movable &amp; relocatable housing concept</span></li>
+        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Strong cement concrete structure resistant to insects, rust, and environmental damage</span></li>
+        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Fire-resistant and secure</span></li>
+        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Fast construction (80% factory built)</span></li>
+        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Fully customizable designs with long lifespan and minimal maintenance</span></li>
       </ul>
     </div>
-    <div class="rounded-3xl sm:rounded-[2rem] border border-line bg-surface p-6 sm:p-8">
-      <h3 class="font-display text-lg sm:text-xl font-bold mb-4">What you get</h3>
-      <ul class="space-y-3 text-sm sm:text-base text-muted leading-relaxed">
-        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Relocatable when your needs change</span></li>
-        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Flexible layouts for living, working or hosting</span></li>
-        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Less work on your land than a traditional build</span></li>
-        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Easy to add to or replace over time</span></li>
-      </ul>
+
+    <div class="rounded-3xl sm:rounded-[2rem] border border-line bg-surface p-6 sm:p-8 flex flex-col justify-between">
+      <div>
+        <h3 class="font-display text-lg sm:text-xl font-bold mb-4">Unit Categories</h3>
+        <div class="flex flex-wrap gap-2 mb-5">
+          <a href="#capsule-houses" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-mint text-ink hover:border-accent border border-line transition">Capsule Houses</a>
+          <a href="#box-houses" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-mint text-ink hover:border-accent border border-line transition">Box Houses</a>
+          <a href="#urban-cabins" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-mint text-ink hover:border-accent border border-line transition">Urban Cabins</a>
+          <a href="#wooden-cabanas" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-mint text-ink hover:border-accent border border-line transition">Wooden Cabanas</a>
+          <a href="#container-houses" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-mint text-ink hover:border-accent border border-line transition">Container Houses</a>
+        </div>
+        <p class="text-sm sm:text-base text-muted leading-relaxed">
+          Choose from sleek curved-glass capsules, compact multi-storey box layouts, city-ready urban cabins, warm timber-look cabanas, or deck and rooftop container units.
+        </p>
+      </div>
+      <div class="pt-6">
+        <a href="contact.html" class="inline-flex items-center gap-2 text-sm font-bold text-gt hover:underline">Request specifications &amp; consultation →</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="max-w-7xl mx-auto px-4 sm:px-8 mt-14 sm:mt-20 reveal">
+<!-- ====================== MODELS SHOWCASE ====================== -->
+<div id="unit-models" class="space-y-16 sm:space-y-24 mt-16 sm:mt-24">
+
+  <!-- 1. CAPSULE HOUSES -->
+  <section id="capsule-houses" class="max-w-7xl mx-auto px-4 sm:px-8 reveal">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div class="max-w-2xl">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-gt mb-2">01 · Capsule Series</span>
+        <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">Capsule Houses</h2>
+        <p class="text-muted text-sm sm:text-base leading-relaxed mt-2">
+          Distinctive curved-profile mobile units with wide panoramic glazing, available in 20 Ft (240 sq.ft) and 40 Ft (480 sq.ft) configurations for modern residences, eco-stays, and boutique hospitality.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="tile rounded-3xl border border-line bg-surface overflow-hidden shadow-sm hover:border-accent transition flex flex-col">
+        <div class="overflow-hidden aspect-[16/10]">
+          <img src="pictures/capsulehouse1.jpg" alt="Concrete Capsule House with rounded glass lounge" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="p-6 flex-grow">
+          <h3 class="font-display text-lg font-bold mb-2">Curved Concrete Capsule</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Sculpted cement-concrete exterior paired with expansive curved glass windows, bright interior lighting, and a compact living, kitchen, and bath layout.
+          </p>
+        </div>
+      </article>
+
+      <article class="tile rounded-3xl border border-line bg-surface overflow-hidden shadow-sm hover:border-accent transition flex flex-col">
+        <div class="overflow-hidden aspect-[16/10]">
+          <img src="pictures/capsulehouse2.jpg" alt="White Capsule House in tropical coastal setting" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="p-6 flex-grow">
+          <h3 class="font-display text-lg font-bold mb-2">Resort &amp; Coastal Capsule</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Clean light finish with circular glass openings that bring natural light and scenery indoors—well suited for beach resorts, villas, and guest suites.
+          </p>
+        </div>
+      </article>
+
+      <article class="tile rounded-3xl border border-line bg-surface overflow-hidden shadow-sm hover:border-accent transition flex flex-col">
+        <div class="overflow-hidden aspect-[16/10]">
+          <img src="pictures/capsulehouse3.jpg" alt="Extended Capsule House with bedroom and lounge zones" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="p-6 flex-grow">
+          <h3 class="font-display text-lg font-bold mb-2">Extended Dual-Zone Capsule</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Spacious elongated floor plan featuring a full-glass bedroom area, central service core, and separate lounge space for comfortable extended stays.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2. BOX HOUSES -->
+  <section id="box-houses" class="max-w-7xl mx-auto px-4 sm:px-8 reveal">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div class="max-w-2xl">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-gt mb-2">02 · One Perch Series</span>
+        <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">Box Houses</h2>
+        <p class="text-muted text-sm sm:text-base leading-relaxed mt-2">
+          Vertical, space-smart box designs crafted for compact plots—offered across 16×16 ft, 24×20 ft, and 30×24 ft footprints in 1, 2, or 3 storey options.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="tile rounded-3xl border border-line bg-surface overflow-hidden shadow-sm hover:border-accent transition flex flex-col">
+        <div class="overflow-hidden aspect-[16/10]">
+          <img src="pictures/boxhouse1.jpg" alt="Multi-storey concrete Box House with garden walkway" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="p-6 flex-grow">
+          <h3 class="font-display text-lg font-bold mb-2">Architectural Concrete Box</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Crisp concrete panel lines, glass balconies, and clean entry proportions designed for compact residential plots and modern family living.
+          </p>
+        </div>
+      </article>
+
+      <article class="tile rounded-3xl border border-line bg-surface overflow-hidden shadow-sm hover:border-accent transition flex flex-col">
+        <div class="overflow-hidden aspect-[16/10]">
+          <img src="pictures/boxhouse2.jpg" alt="Three-level Box House with floor-to-ceiling glass" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="p-6 flex-grow">
+          <h3 class="font-display text-lg font-bold mb-2">Multi-Level Glass Box</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Stacked living, dining, and bedroom levels with full-height glazing and glass railings that maximize natural daylight across every floor.
+          </p>
+        </div>
+      </article>
+
+      <article class="tile rounded-3xl border border-line bg-surface overflow-hidden shadow-sm hover:border-accent transition flex flex-col">
+        <div class="overflow-hidden aspect-[16/10]">
+          <img src="pictures/boxhouse3.jpg" alt="White three-storey Box House with landscaped frontage" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="p-6 flex-grow">
+          <h3 class="font-display text-lg font-bold mb-2">Compact Residence Box</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Bright white facade and balanced multi-storey layout ideal for tight city or suburban lots where vertical space makes all the difference.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. URBAN CABINS -->
+  <section id="urban-cabins" class="max-w-7xl mx-auto px-4 sm:px-8 reveal">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div class="max-w-2xl">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-gt mb-2">03 · Urban Cabin Series</span>
+        <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">Urban Cabins</h2>
+        <p class="text-muted text-sm sm:text-base leading-relaxed mt-2">
+          Streamlined narrow-lot cabin designs (including 20×10 ft configurations and multi-level options) tailored for urban offices, studios, and compact city properties.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="tile rounded-3xl border border-line bg-surface overflow-hidden shadow-sm hover:border-accent transition flex flex-col">
+        <div class="overflow-hidden aspect-[16/10]">
+          <img src="pictures/urbancabin1.jpg" alt="Urban Cabin with ground reception and rooftop terrace" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="p-6 flex-grow">
+          <h3 class="font-display text-lg font-bold mb-2">Studio &amp; Office Urban Cabin</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Smart multi-level layout featuring a ground-level entry/reception area, bright upper workspace or living floors, and a rooftop seating terrace.
+          </p>
+        </div>
+      </article>
+
+      <article class="tile rounded-3xl border border-line bg-surface overflow-hidden shadow-sm hover:border-accent transition flex flex-col">
+        <div class="overflow-hidden aspect-[16/10]">
+          <img src="pictures/urbancabin2.jpg" alt="Urban Cabin with covered parking and pergola deck" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="p-6 flex-grow">
+          <h3 class="font-display text-lg font-bold mb-2">City Garage &amp; Loft Cabin</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Combines ground-floor vehicle/storage utility with adaptable upper rooms and an open-air rooftop pergola for compact urban plots.
+          </p>
+        </div>
+      </article>
+
+      <article class="tile rounded-3xl border border-line bg-surface overflow-hidden shadow-sm hover:border-accent transition flex flex-col">
+        <div class="overflow-hidden aspect-[16/10]">
+          <img src="pictures/urbancabin3.jpg" alt="Urban Cabin with timber accents and rooftop lounge" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="p-6 flex-grow">
+          <h3 class="font-display text-lg font-bold mb-2">Timber-Accent Urban Cabin</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Blends warm wood-toned accents with clean plaster and glass panels, creating an inviting city home, studio, or rental unit.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. WOODEN CABANAS -->
+  <section id="wooden-cabanas" class="max-w-7xl mx-auto px-4 sm:px-8 reveal">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div class="max-w-2xl">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-gt mb-2">04 · Cabana Series</span>
+        <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">Wooden Cabanas</h2>
+        <p class="text-muted text-sm sm:text-base leading-relaxed mt-2">
+          Warm, inviting cabana designs available in Small, Medium, and Large sizes—great for garden retreats, eco-tourism stays, holiday cabanas, and calm workspaces.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="tile rounded-3xl border border-line bg-surface overflow-hidden shadow-sm hover:border-accent transition flex flex-col">
+        <div class="overflow-hidden aspect-[16/10]">
+          <img src="pictures/woodencabana1.jpg" alt="Warm wood-clad Cabana with open window and garden path" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="p-6 flex-grow">
+          <h3 class="font-display text-lg font-bold mb-2">Classic Garden Cabana</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Rich horizontal wood-style siding with dark-framed windows and a cozy interior—ideal for backyard studios, reading rooms, or guest stays.
+          </p>
+        </div>
+      </article>
+
+      <article class="tile rounded-3xl border border-line bg-surface overflow-hidden shadow-sm hover:border-accent transition flex flex-col">
+        <div class="overflow-hidden aspect-[16/10]">
+          <img src="pictures/woodencabana2.jpg" alt="Cabana with shaded pergola overhang and glass doors" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="p-6 flex-grow">
+          <h3 class="font-display text-lg font-bold mb-2">Pergola Retreat Cabana</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Features wide glass sliding doors and a shaded front overhang that softens sunlight—suited for boutique resorts, wellness spaces, and nature stays.
+          </p>
+        </div>
+      </article>
+
+      <article class="tile rounded-3xl border border-line bg-surface overflow-hidden shadow-sm hover:border-accent transition flex flex-col">
+        <div class="overflow-hidden aspect-[16/10]">
+          <img src="pictures/woodencabana3.jpg" alt="Light-toned Cabana with glass doors and shelving" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="p-6 flex-grow">
+          <h3 class="font-display text-lg font-bold mb-2">Light-Tone Lounge Cabana</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Airy, light-finished exterior and bright interior shelving that work well as a private lounge, boutique office, or rental cabin.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. CONTAINER HOUSES -->
+  <section id="container-houses" class="max-w-7xl mx-auto px-4 sm:px-8 reveal">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div class="max-w-2xl">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-gt mb-2">05 · Container Series</span>
+        <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">Container Houses</h2>
+        <p class="text-muted text-sm sm:text-base leading-relaxed mt-2">
+          Modular container-style mobile units available in 20 Ft (160 sq.ft) and 40 Ft (320 sq.ft) options with customizable decks, large glazing, and rooftop living features.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="tile rounded-3xl border border-line bg-surface overflow-hidden shadow-sm hover:border-accent transition flex flex-col">
+        <div class="overflow-hidden aspect-[16/10]">
+          <img src="pictures/containerhouse1.jpg" alt="Dark Container House with glass end and timber deck" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="p-6 flex-grow">
+          <h3 class="font-display text-lg font-bold mb-2">Deck &amp; Glazed Container Unit</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Bold container profile opened up with wide glass panels and a side timber deck—ideal for holiday cabins, pop-up spaces, or compact homes.
+          </p>
+        </div>
+      </article>
+
+      <article class="tile rounded-3xl border border-line bg-surface overflow-hidden shadow-sm hover:border-accent transition flex flex-col">
+        <div class="overflow-hidden aspect-[16/10]">
+          <img src="pictures/containerhouse2.jpg" alt="Waterfront Container House with timber deck and rooftop tub" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="p-6 flex-grow">
+          <h3 class="font-display text-lg font-bold mb-2">Waterside &amp; Rooftop Container</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Designed with expansive wraparound timber decking and warm interior lighting for scenic lakeside, riverside, or resort settings.
+          </p>
+        </div>
+      </article>
+
+      <article class="tile rounded-3xl border border-line bg-surface overflow-hidden shadow-sm hover:border-accent transition flex flex-col">
+        <div class="overflow-hidden aspect-[16/10]">
+          <img src="pictures/containerhouse3.jpg" alt="Container House with full rooftop terrace and spiral stair" class="w-full h-full object-cover" loading="lazy">
+        </div>
+        <div class="p-6 flex-grow">
+          <h3 class="font-display text-lg font-bold mb-2">Rooftop Terrace Container</h3>
+          <p class="text-muted text-sm leading-relaxed">
+            Features an accessible upper deck and outdoor lounge area that doubles usable living and hosting space without expanding the ground footprint.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</div>
+
+<!-- ====================== OTHER METHODS ====================== -->
+<section class="max-w-7xl mx-auto px-4 sm:px-8 mt-16 sm:mt-24 reveal">
   <h2 class="font-display text-xl sm:text-2xl md:text-3xl font-bold mb-5 sm:mb-6">Other ways we build</h2>
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
     <a href="prefabricated-houses.html" class="group block rounded-2xl border border-line bg-surface p-5 hover:border-accent transition">
@@ -232,11 +494,12 @@
   </div>
 </section>
 
+<!-- ====================== CTA ====================== -->
 <section class="max-w-7xl mx-auto px-4 sm:px-8 mt-14 sm:mt-20 reveal">
   <div class="relative overflow-hidden rounded-3xl sm:rounded-[2rem] bg-accent text-onaccent px-6 py-10 sm:px-16 sm:py-16 flex flex-col md:flex-row md:items-center justify-between gap-6 sm:gap-8 shadow-xl">
     <div class="relative max-w-xl">
       <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold mb-2.5 sm:mb-3 text-slate-950">Interested in mobile houses?</h2>
-      <p class="text-sm sm:text-base text-slate-900/80">Tell us about your land and budget, and we'll prepare a quote.</p>
+      <p class="text-sm sm:text-base text-slate-900/80">Tell us about your land and requirements, and our team will help you choose the right unit.</p>
     </div>
     <a href="contact.html" class="relative w-full md:w-auto justify-center shrink-0 inline-flex items-center gap-2 bg-deep text-white font-bold text-sm px-7 py-4 rounded-full hover:bg-abyss transition shadow-md">Get a Quote →</a>
   </div>
@@ -344,6 +607,12 @@
         <li>
           <a href="contact.html" class="inline-block text-gray-400 hover:text-white hover:translate-x-0.5 transition duration-200">
             Contact Us
+          </a>
+        </li>
+        <li>
+          <a href="https://portal.wwconstruct.lk" data-fund-portal target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-accent hover:text-white hover:translate-x-0.5 transition duration-200">
+            <span>Fund Portal</span>
+            <span aria-hidden="true">↗</span>
           </a>
         </li>
       </ul>
