@@ -74,3 +74,44 @@ h1, h2, h3, h4 { font-family: 'Sora', sans-serif; letter-spacing: -0.02em; }
   video[autoplay] { display: none; }
   .count-up.count-done { animation: none; }
 }
+
+
+
+/* Fund Portal button */
+.fund-portal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--deep);
+  color: #fff;
+  border: 1px solid color-mix(in srgb, var(--brand) 45%, transparent);
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+}
+
+.fund-portal-btn:hover {
+  background: var(--brand);
+  border-color: var(--accent);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.dark .fund-portal-btn {
+  background: #18294A;
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.dark .fund-portal-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0F1D3A;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+  video[autoplay] { display: none; }
+  .count-up.count-done { animation: none; }
+  .fund-portal-btn { transition: none; }
+  .fund-portal-btn:hover { transform: none; }
+}
