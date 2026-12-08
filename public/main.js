@@ -1,4 +1,10 @@
 (function () {
+  // Fund Portal link configuration
+  var FUND_PORTAL_URL = 'https://portal.wwconstruct.lk'; // Replace with your live fund management URL
+  document.querySelectorAll('[data-fund-portal]').forEach(function (link) {
+    link.href = FUND_PORTAL_URL;
+  });
+
   // Theme toggle
   var toggle = document.getElementById('theme-toggle');
   if (toggle) {
