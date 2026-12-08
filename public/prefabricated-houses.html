@@ -38,44 +38,19 @@
   @keyframes intro { to { opacity: 1; transform: none; } }
   .orb { position: absolute; border-radius: 9999px; filter: blur(64px); pointer-events: none; animation: drift 14s ease-in-out infinite alternate; }
   @keyframes drift { to { transform: translate(40px, -30px) scale(1.15); } }
-  .float-a { animation: floaty 6s ease-in-out infinite; }
-  @keyframes floaty { 50% { transform: translateY(-10px); } }
-  .shine { position: relative; overflow: hidden; }
-  .shine::after { content: ""; position: absolute; inset: 0; transform: translateX(-120%) skewX(-20deg);
-                  background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent); animation: shine 3.5s ease-in-out infinite; }
-  @keyframes shine { 60%, 100% { transform: translateX(120%) skewX(-20deg); } }
 
   /* Scroll reveal */
   .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); transition-delay: var(--d, 0ms); }
   .reveal.in { opacity: 1; transform: none; }
-  .slide { opacity: 0; transform: translateX(var(--x, 40px)); transition: opacity .9s cubic-bezier(.16,1,.3,1) .25s, transform .9s cubic-bezier(.16,1,.3,1) .25s; }
-  .in .slide { opacity: 1; transform: none; }
 
-  /* Method images */
-  .tile img { transition: transform 1s cubic-bezier(.16,1,.3,1); }
-  .tile:hover img { transform: scale(1.08); }
-  .tile img.uncover { clip-path: inset(0 100% 0 0); transition: clip-path 1.2s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1); }
-  .tile.flip img.uncover { clip-path: inset(0 0 0 100%); }
-  .tile.in img.uncover { clip-path: inset(0); }
-
-  /* Gold rule */
-  .rule { height: 3px; width: 0; background: #f59e0b; border-radius: 9999px; transition: width 1s cubic-bezier(.16,1,.3,1) .6s; }
-  .in .rule { width: 3.5rem; }
-
-  /* Link arrow nudge */
-  .more span { display: inline-block; transition: transform .3s; }
-  .more:hover span { transform: translateX(6px); }
-
-  /* Method switcher pills */
-  .pill { transition: background .3s, color .3s, border-color .3s; }
-  .pill.on { background: var(--pill-on, #f59e0b); color: #0f172a; border-color: transparent; }
+  /* Card image hover */
+  .tile img { transition: transform .9s cubic-bezier(.16,1,.3,1); }
+  .tile:hover img { transform: scale(1.06); }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
-    .word > span, .intro, .reveal, .slide { opacity: 1; transform: none; }
-    .tile img.uncover { clip-path: none; }
-    .rule { width: 3.5rem; }
+    .word > span, .intro, .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
@@ -128,6 +103,10 @@
           <svg class="icon-moon w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
           <svg class="icon-sun w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>
         </button>
+        <a href="https://portal.wwconstruct.lk" data-fund-portal target="_blank" rel="noopener noreferrer" class="fund-portal-btn hidden md:inline-flex font-semibold text-xs px-4 h-10 items-center rounded-full">
+          <span>Fund Portal</span>
+          <span aria-hidden="true">↗</span>
+        </a>
         <a href="contact.html" class="hidden sm:inline-flex bg-accent hover:bg-accentDark text-onaccent font-semibold text-sm px-5 h-10 items-center rounded-full transition">Get a Quote</a>
         <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden w-10 h-10 rounded-full border border-line flex items-center justify-center text-ink hover:border-accent transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -148,13 +127,18 @@
       <a href="professional-services.html" class="block py-2 px-3 rounded-xl text-sm text-muted hover:bg-mint hover:text-ink transition">Professional Services</a>
       <a href="development-support.html" class="block py-2 px-3 rounded-xl text-sm text-muted hover:bg-mint hover:text-ink transition">Development &amp; Support</a>
       <a href="engineering-solutions.html" class="block py-2 px-3 rounded-xl text-sm text-muted hover:bg-mint hover:text-ink transition">Engineering Solutions</a>
-      <a href="contact.html" class="mt-3 mb-1 w-full inline-flex items-center justify-center bg-accent hover:bg-accentDark text-onaccent font-semibold text-sm px-6 py-3.5 rounded-full transition shadow-sm">Get a Quote</a>
+      <a href="https://portal.wwconstruct.lk" data-fund-portal target="_blank" rel="noopener noreferrer" class="fund-portal-btn mt-3 w-full inline-flex items-center justify-center font-semibold text-sm px-6 py-3 rounded-full">
+        <span>Fund Portal</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+      <a href="contact.html" class="mt-2 mb-1 w-full inline-flex items-center justify-center bg-accent hover:bg-accentDark text-onaccent font-semibold text-sm px-6 py-3.5 rounded-full transition shadow-sm">Get a Quote</a>
     </div>
   </div>
 </header>
 
 <main>
 
+<!-- ====================== HERO ====================== -->
 <section class="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8">
   <div class="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.5rem] bg-deep text-white shadow-2xl p-6 sm:p-12 lg:p-16">
     <div class="orb -right-24 -top-24 w-72 sm:w-96 h-72 sm:h-96 bg-amber-500/25"></div>
@@ -169,26 +153,32 @@
           <span class="word" aria-hidden="true"><span style="--i:1">Concrete</span></span>
           <span class="word" aria-hidden="true"><span style="--i:2">Houses</span></span>
         </h1>
-        <p class="intro text-white/75 text-sm sm:text-lg leading-relaxed max-w-xl" style="--d:700ms">Strength through precision.</p>
+        <p class="intro text-white/75 text-sm sm:text-lg leading-relaxed max-w-xl" style="--d:700ms">
+          Strength through precision—factory-manufactured concrete panels and engineered components assembled cleanly on site for faster timelines, consistent quality, and less material waste.
+        </p>
         <div class="intro flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 pt-2" style="--d:850ms">
           <a href="contact.html" class="w-full sm:w-auto text-center justify-center bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-sm px-7 py-3.5 rounded-full transition shadow-lg">Get a Quote</a>
-          <a href="constructions.html#methods" class="w-full sm:w-auto text-center justify-center bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm px-7 py-3.5 rounded-full transition backdrop-blur-md">All methods</a>
+          <a href="#precast-showcase" class="w-full sm:w-auto text-center justify-center bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm px-7 py-3.5 rounded-full transition backdrop-blur-md">See Assembly</a>
         </div>
       </div>
       <div class="intro lg:col-span-5" style="--d:300ms">
         <div class="overflow-hidden rounded-2xl sm:rounded-[2rem] shadow-2xl border-2 sm:border-4 border-white/10 aspect-[4/3]">
-          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80" alt="Prefabricated Concrete Houses" class="w-full h-full object-cover">
+          <img src="pictures/prefabricated1.jpg" alt="Prefabricated concrete wall and structural panel installation" class="w-full h-full object-cover">
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ====================== ABOUT & BENEFITS ====================== -->
 <section class="max-w-7xl mx-auto px-4 sm:px-8 mt-14 sm:mt-20 reveal">
   <div class="max-w-3xl">
     <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold leading-tight mb-3 sm:mb-4">About this method</h2>
-    <p class="text-muted text-base sm:text-lg leading-relaxed">Prefabricated concrete houses are built from elements made in controlled conditions, then assembled on your site. The result is faster construction, consistent quality and less wasted material.</p>
+    <p class="text-muted text-base sm:text-lg leading-relaxed">
+      We introduce modern prefabricated housing using factory-manufactured concrete panels and engineered building components. This approach supports faster construction, consistent quality, reduced material wastage, and durable living spaces through controlled manufacturing and efficient installation.
+    </p>
   </div>
+
   <div class="grid md:grid-cols-2 gap-5 sm:gap-6 mt-8 sm:mt-10">
     <div class="rounded-3xl sm:rounded-[2rem] border border-line bg-surface p-6 sm:p-8">
       <h3 class="font-display text-lg sm:text-xl font-bold mb-4">Best suited for</h3>
@@ -211,12 +201,52 @@
   </div>
 </section>
 
+<!-- ====================== VISUAL SHOWCASE ====================== -->
+<section id="precast-showcase" class="max-w-7xl mx-auto px-4 sm:px-8 mt-14 sm:mt-20 reveal">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <div class="max-w-2xl">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest text-gt mb-2">Precision Engineering</span>
+      <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">Controlled production, rapid assembly</h2>
+      <p class="text-muted text-sm sm:text-base leading-relaxed mt-2">
+        Precast concrete elements and structural modules are cast under controlled conditions and lifted into place on site for clean, reliable structural assembly.
+      </p>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <article class="tile rounded-3xl sm:rounded-[2rem] border border-line bg-surface overflow-hidden shadow-sm hover:border-accent transition flex flex-col">
+      <div class="overflow-hidden aspect-[16/10]">
+        <img src="pictures/prefabricated1.jpg" alt="Engineered prefabricated wall panels and window framing lifted into place" class="w-full h-full object-cover" loading="lazy">
+      </div>
+      <div class="p-6 sm:p-7 flex-grow">
+        <h3 class="font-display text-lg sm:text-xl font-bold mb-2">Panelized Wall &amp; Frame Erection</h3>
+        <p class="text-muted text-sm leading-relaxed">
+          Factory-finished wall and window elements align accurately during on-site installation, cutting down building time while keeping job-site disruption low.
+        </p>
+      </div>
+    </article>
+
+    <article class="tile rounded-3xl sm:rounded-[2rem] border border-line bg-surface overflow-hidden shadow-sm hover:border-accent transition flex flex-col">
+      <div class="overflow-hidden aspect-[16/10]">
+        <img src="pictures/prefabricated2.jpg" alt="Precast concrete structural box module being craned onto base structure" class="w-full h-full object-cover" loading="lazy">
+      </div>
+      <div class="p-6 sm:p-7 flex-grow">
+        <h3 class="font-display text-lg sm:text-xl font-bold mb-2">Precast Concrete Structural Modules</h3>
+        <p class="text-muted text-sm leading-relaxed">
+          High-strength concrete modules cast in controlled conditions deliver uniform structural integrity, durability, and cleaner execution across residential and multi-unit builds.
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ====================== OTHER METHODS ====================== -->
 <section class="max-w-7xl mx-auto px-4 sm:px-8 mt-14 sm:mt-20 reveal">
   <h2 class="font-display text-xl sm:text-2xl md:text-3xl font-bold mb-5 sm:mb-6">Other ways we build</h2>
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
     <a href="mobile-houses.html" class="group block rounded-2xl border border-line bg-surface p-5 hover:border-accent transition">
       <p class="font-display font-bold text-base sm:text-lg group-hover:text-gt transition">Mobile Houses</p>
-      <p class="text-sm text-muted mt-1">Freedom to move, flexibility to live.</p>
+      <p class="text-sm text-muted mt-1">Flexible, relocatable concrete living units.</p>
     </a>
     <a href="hybrid-houses.html" class="group block rounded-2xl border border-line bg-surface p-5 hover:border-accent transition">
       <p class="font-display font-bold text-base sm:text-lg group-hover:text-gt transition">Hybrid Houses</p>
@@ -233,11 +263,12 @@
   </div>
 </section>
 
+<!-- ====================== CTA ====================== -->
 <section class="max-w-7xl mx-auto px-4 sm:px-8 mt-14 sm:mt-20 reveal">
   <div class="relative overflow-hidden rounded-3xl sm:rounded-[2rem] bg-accent text-onaccent px-6 py-10 sm:px-16 sm:py-16 flex flex-col md:flex-row md:items-center justify-between gap-6 sm:gap-8 shadow-xl">
     <div class="relative max-w-xl">
       <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold mb-2.5 sm:mb-3 text-slate-950">Interested in prefabricated concrete houses?</h2>
-      <p class="text-sm sm:text-base text-slate-900/80">Tell us about your land and budget, and we'll prepare a quote.</p>
+      <p class="text-sm sm:text-base text-slate-900/80">Tell us about your land and project timeline, and we'll prepare a quote.</p>
     </div>
     <a href="contact.html" class="relative w-full md:w-auto justify-center shrink-0 inline-flex items-center gap-2 bg-deep text-white font-bold text-sm px-7 py-4 rounded-full hover:bg-abyss transition shadow-md">Get a Quote →</a>
   </div>
@@ -345,6 +376,12 @@
         <li>
           <a href="contact.html" class="inline-block text-gray-400 hover:text-white hover:translate-x-0.5 transition duration-200">
             Contact Us
+          </a>
+        </li>
+        <li>
+          <a href="https://portal.wwconstruct.lk" data-fund-portal target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-accent hover:text-white hover:translate-x-0.5 transition duration-200">
+            <span>Fund Portal</span>
+            <span aria-hidden="true">↗</span>
           </a>
         </li>
       </ul>
