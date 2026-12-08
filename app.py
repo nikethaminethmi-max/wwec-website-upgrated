@@ -2,12 +2,14 @@
 - Serves the existing WWEC static website cleanly without altering its design.
 - Connects Customer Contact Form to Google Sheets via Google Apps Script Web App.
 - Connects Public Gallery, Project Detail Pages & Private Admin Dashboard to Google Sheets + Google Drive.
+- Proxies Google Drive images under your domain and generates an auto-updating /sitemap.xml for Google Images.
 - Secures Admin Dashboard with Username + PBKDF2 Password Hashing, Sessions, CSRF & Rate Limiting.
 """
 import base64
 import csv
 import hashlib
 import hmac
+import html as html_escape
 import io
 import logging
 import os
@@ -16,6 +18,7 @@ import secrets
 import smtplib
 import threading
 import time
+import urllib.parse
 from datetime import datetime, timezone
 from email.message import EmailMessage
 from functools import wraps
@@ -123,9 +126,13 @@ def client_ip() -> str:
     return request.remote_addr or "unknown"
 
 
-# ---------- Simple In-Memory Cache for Public Gallery ----------
+# ---------- Simple In-Memory Cache for Public Gallery & Proxied Images ----------
 _gallery_cache = {"ts": 0.0, "items": None}
 GALLERY_CACHE_TTL = 45
+
+_drive_image_cache = {}
+DRIVE_IMAGE_CACHE_TTL = 60 * 60 * 12  # 12 hours
+MAX_DRIVE_IMAGE_CACHE = 120
 
 
 def invalidate_gallery_cache():
@@ -170,6 +177,252 @@ def gas_post(action: str, payload: dict) -> dict:
     except Exception as exc:
         logger.error("GAS POST (%s) failed: %s", action, exc)
         return {"ok": False, "error": "Google Sheets/Drive request failed. Please try again."}
+
+
+# ---------- Google Drive Image Proxy & SEO URL Helpers ----------
+_DRIVE_ID_PATTERNS = [
+    re.compile(r"/file/d/([a-zA-Z0-9_-]{10,})"),
+    re.compile(r"[?&]id=([a-zA-Z0-9_-]{10,})"),
+    re.compile(r"/d/([a-zA-Z0-9_-]{10,})"),
+]
+
+
+def extract_drive_file_id(url: str) -> str:
+    raw = (url or "").strip()
+    if not raw:
+        return ""
+    for pat in _DRIVE_ID_PATTERNS:
+        match = pat.search(raw)
+        if match:
+            return match.group(1)
+    return ""
+
+
+def to_proxy_photo_url(raw_url: str, file_id: str = "", fallback_url: str = "") -> tuple[str, str]:
+    cleaned = (raw_url or "").strip()
+    fid = (file_id or "").strip() or extract_drive_file_id(cleaned)
+    if fid:
+        return f"/api/gallery/image/{urllib.parse.quote(fid)}", (fallback_url or cleaned)
+    return cleaned, (fallback_url or "")
+
+
+def normalize_gallery_items(raw_items: list[dict]) -> list[dict]:
+    normalized = []
+    for proj in raw_items or []:
+        if not isinstance(proj, dict):
+            continue
+        item = dict(proj)
+
+        raw_photos = item.get("photos") or item.get("images") or []
+        clean_photos = []
+        for p in raw_photos:
+            if isinstance(p, str):
+                u, fb = to_proxy_photo_url(p)
+                if u:
+                    clean_photos.append({"url": u, "fallback_url": fb})
+            elif isinstance(p, dict):
+                p_copy = dict(p)
+                u, fb = to_proxy_photo_url(
+                    p_copy.get("url", ""),
+                    file_id=p_copy.get("file_id", ""),
+                    fallback_url=p_copy.get("fallback_url", ""),
+                )
+                if u:
+                    p_copy["url"] = u
+                if fb:
+                    p_copy["fallback_url"] = fb
+                clean_photos.append(p_copy)
+        item["photos"] = clean_photos
+
+        clean_ba = []
+        for ba in item.get("before_after") or []:
+            if isinstance(ba, dict):
+                ba_copy = dict(ba)
+                if ba_copy.get("before_url") or ba_copy.get("before_file_id"):
+                    ba_copy["before_url"], _ = to_proxy_photo_url(
+                        ba_copy.get("before_url", ""),
+                        file_id=ba_copy.get("before_file_id", ""),
+                    )
+                if ba_copy.get("after_url") or ba_copy.get("after_file_id"):
+                    ba_copy["after_url"], _ = to_proxy_photo_url(
+                        ba_copy.get("after_url", ""),
+                        file_id=ba_copy.get("after_file_id", ""),
+                    )
+                clean_ba.append(ba_copy)
+        item["before_after"] = clean_ba
+
+        normalized.append(item)
+    return normalized
+
+
+def _download_drive_image(file_id: str) -> tuple[bytes, str]:
+    download_urls = [
+        f"https://drive.usercontent.google.com/download?id={urllib.parse.quote(file_id)}&export=download",
+        f"https://drive.google.com/uc?export=download&id={urllib.parse.quote(file_id)}",
+    ]
+    last_err = None
+    for d_url in download_urls:
+        try:
+            resp = requests.get(
+                d_url,
+                timeout=20,
+                headers={"User-Agent": "Mozilla/5.0 (compatible; WWECBot/1.0)"},
+            )
+            resp.raise_for_status()
+            content_type = (resp.headers.get("Content-Type") or "image/jpeg").split(";")[0].strip().lower()
+            if not content_type.startswith("image/"):
+                content_type = "image/jpeg"
+            if resp.content:
+                return resp.content, content_type
+        except Exception as exc:
+            last_err = exc
+    raise RuntimeError(f"Could not fetch Drive image {file_id}: {last_err}")
+
+
+@app.get("/api/gallery/image/<file_id>")
+def api_gallery_image(file_id: str):
+    safe_id = re.sub(r"[^a-zA-Z0-9_-]", "", file_id or "")
+    if not safe_id:
+        abort(400)
+
+    now = time.time()
+    with _lock:
+        cached = _drive_image_cache.get(safe_id)
+        if cached and cached["expires"] > now:
+            return Response(
+                cached["data"],
+                mimetype=cached["mime"],
+                headers={
+                    "Cache-Control": "public, max-age=86400",
+                    "X-Content-Type-Options": "nosniff",
+                },
+            )
+
+    try:
+        data, mime = _download_drive_image(safe_id)
+        with _lock:
+            if len(_drive_image_cache) >= MAX_DRIVE_IMAGE_CACHE:
+                oldest_key = next(iter(_drive_image_cache))
+                _drive_image_cache.pop(oldest_key, None)
+            _drive_image_cache[safe_id] = {
+                "data": data,
+                "mime": mime,
+                "expires": now + DRIVE_IMAGE_CACHE_TTL,
+            }
+        return Response(
+            data,
+            mimetype=mime,
+            headers={
+                "Cache-Control": "public, max-age=86400",
+                "X-Content-Type-Options": "nosniff",
+            },
+        )
+    except Exception as exc:
+        logger.warning("Drive image proxy fallback for %s: %s", safe_id, exc)
+        fallback_file = os.path.join(PUBLIC_DIR, "pictures", "gallery.jpg")
+        if os.path.exists(fallback_file):
+            return send_from_directory(os.path.join(PUBLIC_DIR, "pictures"), "gallery.jpg")
+        abort(502)
+
+
+def _site_base_url() -> str:
+    env_url = (os.environ.get("SITE_BASE_URL") or "").strip().rstrip("/")
+    if env_url:
+        return env_url
+    return request.url_root.rstrip("/")
+
+
+def _absolute_url(path_or_url: str, base_url: str) -> str:
+    val = (path_or_url or "").strip()
+    if not val:
+        return ""
+    if val.startswith("http://") or val.startswith("https://"):
+        return val
+    if not val.startswith("/"):
+        val = "/" + val
+    return f"{base_url}{val}"
+
+
+@app.get("/sitemap.xml")
+def sitemap_xml():
+    base_url = _site_base_url()
+    projects = _fetch_all_gallery_items()
+
+    static_pages = [
+        "",
+        "about.html",
+        "constructions.html",
+        "conventional-houses.html",
+        "real-estate-development.html",
+        "apartments.html",
+        "townhouses.html",
+        "gallery.html",
+        "contact.html",
+    ]
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+        '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    ]
+
+    for page in static_pages:
+        loc = f"{base_url}/{page}" if page else f"{base_url}/"
+        lines.extend([
+            "  <url>",
+            f"    <loc>{html_escape.escape(loc)}</loc>",
+        ])
+        if page == "gallery.html":
+            for proj in projects:
+                title = html_escape.escape(proj.get("title") or "WWEC Construction Project")
+                cat_label = html_escape.escape(GALLERY_CATEGORIES.get(proj.get("category", ""), "Project"))
+                for photo in proj.get("photos") or []:
+                    img_abs = _absolute_url(photo.get("url", ""), base_url)
+                    if img_abs:
+                        lines.extend([
+                            "    <image:image>",
+                            f"      <image:loc>{html_escape.escape(img_abs)}</image:loc>",
+                            f"      <image:title>{title} — {cat_label} | World Wide Engineering &amp; Constructions (WWEC)</image:title>",
+                            "    </image:image>",
+                        ])
+        lines.append("  </url>")
+
+    for proj in projects:
+        proj_id = proj.get("id")
+        if not proj_id:
+            continue
+        title = html_escape.escape(proj.get("title") or "WWEC Construction Project")
+        cat_label = html_escape.escape(GALLERY_CATEGORIES.get(proj.get("category", ""), "Project"))
+        proj_loc = f"{base_url}/project/{urllib.parse.quote(str(proj_id))}"
+        lines.extend([
+            "  <url>",
+            f"    <loc>{html_escape.escape(proj_loc)}</loc>",
+        ])
+        for photo in proj.get("photos") or []:
+            img_abs = _absolute_url(photo.get("url", ""), base_url)
+            if img_abs:
+                lines.extend([
+                    "    <image:image>",
+                    f"      <image:loc>{html_escape.escape(img_abs)}</image:loc>",
+                    f"      <image:title>{title} — {cat_label} | WWEC</image:title>",
+                    "    </image:image>",
+                ])
+        lines.append("  </url>")
+
+    lines.append("</urlset>")
+    return Response("\n".join(lines), mimetype="application/xml")
+
+
+@app.get("/robots.txt")
+def robots_txt():
+    base_url = _site_base_url()
+    body = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /admin\n"
+        f"Sitemap: {base_url}/sitemap.xml\n"
+    )
+    return Response(body, mimetype="text/plain")
 
 
 # ---------- Optional Email Notification ----------
@@ -362,7 +615,7 @@ def _fetch_all_gallery_items() -> list[dict]:
             return _gallery_cache["items"]
         return []
 
-    items = res.get("items", [])
+    items = normalize_gallery_items(res.get("items", []))
     _gallery_cache["items"] = items
     _gallery_cache["ts"] = now
     return items
@@ -511,14 +764,14 @@ def admin_dashboard():
 
         gal_res = gas_get("get_gallery")
         if gal_res.get("ok"):
-            projects = gal_res.get("items", [])
+            projects = normalize_gallery_items(gal_res.get("items", []))
         elif not api_warning:
             api_warning = gal_res.get("error")
     else:
         api_warning = "Google Sheets & Google Drive are not connected yet. Add GAS_WEBAPP_URL and GAS_API_SECRET to your .env file."
 
     total_projects = len(projects)
-    total_images = sum(len(p.get("images", [])) for p in projects)
+    total_images = sum(len(p.get("photos", p.get("images", []))) for p in projects)
     total_enquiries = len(enquiries)
     new_enquiries_count = sum(1 for e in enquiries if e.get("status", "New").lower() == "new")
 
@@ -930,8 +1183,6 @@ def healthz():
     return jsonify(ok=True, status="healthy")
 
 
-
-
 # ---------- Serve Public pictures_vids Folder ----------
 PICTURES_VIDS_DIR = os.path.join(PUBLIC_DIR, "pictures_vids")
 
@@ -939,6 +1190,7 @@ PICTURES_VIDS_DIR = os.path.join(PUBLIC_DIR, "pictures_vids")
 @app.get("/pictures_vids/<path:filename>")
 def serve_pictures_vids(filename):
     return send_from_directory(PICTURES_VIDS_DIR, filename)
+
 
 # ---------- Serve Existing Static Website ----------
 @app.get("/")
