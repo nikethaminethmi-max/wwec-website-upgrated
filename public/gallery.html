@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Gallery | World Wide Engineering &amp; Constructions</title>
-<meta name="description" content="WWEC project showcase.">
+<title>Project Gallery | World Wide Engineering &amp; Constructions (WWEC)</title>
+<meta name="description" content="Explore architectural designs, ongoing construction projects, and completed residential and commercial developments by World Wide Engineering &amp; Constructions (WWEC) in Sri Lanka.">
 <script>
   try {
     const t = localStorage.getItem('color-theme');
@@ -64,7 +64,7 @@
   <div class="max-w-7xl mx-auto px-5 sm:px-8 !px-0">
     <div class="bg-surface border border-line rounded-full shadow-lg pl-4 pr-2 h-16 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2.5" aria-label="WWEC home">
-        <img src="pictures/logo.png" alt="WWEC logo" class="h-9 w-auto object-contain" onerror="this.style.display='none'">
+        <img src="pictures/logo.png" alt="World Wide Engineering & Constructions (WWEC) logo" class="h-9 w-auto object-contain" onerror="this.style.display='none'">
         <span class="font-display font-bold text-lg tracking-tight hidden sm:inline">WWEC</span>
       </a>
 
@@ -170,7 +170,7 @@
         </h1>
 
         <p class="intro text-white/75 text-base sm:text-lg leading-relaxed max-w-xl" style="--d:900ms">
-          Explore our collection of architectural designs, ongoing construction projects, and completed developments. Our gallery highlights our creativity, engineering expertise, construction methods, and commitment to quality.
+          Explore our collection of architectural designs, ongoing construction projects, and completed developments by World Wide Engineering &amp; Constructions (WWEC). Our gallery highlights our creativity, engineering expertise, construction methods, and commitment to quality.
         </p>
         <div class="intro flex flex-wrap gap-4 pt-2" style="--d:1050ms">
           <a href="#showcase" class="shine bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-sm px-7 py-3.5 rounded-full transition shadow-lg hover:scale-105 duration-300">Browse Projects ↓</a>
@@ -181,7 +181,7 @@
       <div class="intro lg:col-span-5 relative" style="--d:400ms" id="tilt-wrap">
         <div id="tilt" class="relative mx-auto max-w-md lg:max-w-none" style="transition:transform .25s ease-out">
           <div class="float-a overflow-hidden rounded-[2rem] shadow-2xl border-4 border-white/10 aspect-[4/3] rotate-2">
-            <img src="pictures/projectgallery.jpg" alt="Architecture" class="w-full h-full object-cover">
+            <img src="pictures/projectgallery.jpg" alt="Architectural project showcase by World Wide Engineering & Constructions (WWEC)" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
           </div>
         </div>
@@ -502,6 +502,57 @@
         .replace(/'/g, '&#39;');
     }
 
+    function toAbsoluteUrl(url) {
+      try {
+        return new URL(url, window.location.origin).href;
+      } catch (e) {
+        return url;
+      }
+    }
+
+    function injectGallerySchema(items) {
+      const mediaObjects = [];
+      items.forEach(proj => {
+        const catLabel = CATEGORY_LABELS[proj.category] || 'Project';
+        const photos = proj.photos || proj.images || [];
+        photos.forEach((p, idx) => {
+          if (!p || !p.url) return;
+          mediaObjects.push({
+            '@type': 'ImageObject',
+            'contentUrl': toAbsoluteUrl(p.url),
+            'name': photos.length > 1 ? `${proj.title} (Photo ${idx + 1})` : proj.title,
+            'caption': proj.description
+              ? `${proj.title} — ${proj.description} (${catLabel} by World Wide Engineering & Constructions)`
+              : `${proj.title} — ${catLabel} by World Wide Engineering & Constructions (WWEC)`,
+            'creditText': 'World Wide Engineering & Constructions (Pvt) Ltd'
+          });
+        });
+      });
+
+      if (!mediaObjects.length) return;
+
+      const existing = document.getElementById('gallery-jsonld');
+      if (existing) existing.remove();
+
+      const script = document.createElement('script');
+      script.id = 'gallery-jsonld';
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'ImageGallery',
+        'name': 'World Wide Engineering & Constructions (WWEC) Project Gallery',
+        'url': window.location.href,
+        'creator': {
+          '@type': 'Organization',
+          'name': 'World Wide Engineering & Constructions (Pvt) Ltd',
+          'alternateName': 'WWEC',
+          'url': 'https://www.wwconstruct.lk'
+        },
+        'associatedMedia': mediaObjects
+      });
+      document.head.appendChild(script);
+    }
+
     // Fetch dynamic projects stored in Google Sheets + Google Drive and link each to /project/<id>
     const grid = document.getElementById('gallery-grid');
     fetch('/api/gallery')
@@ -527,6 +578,7 @@
           const catSlug = proj.category || 'completed';
           const catLabel = CATEGORY_LABELS[catSlug] || 'Project';
           const projectHref = `/project/${encodeURIComponent(proj.id)}`;
+          const imageAlt = `${proj.title} — ${catLabel} by World Wide Engineering & Constructions (WWEC)`;
 
           const mediaTags = [];
           if (photos.length) mediaTags.push(`${photos.length} Photo${photos.length > 1 ? 's' : ''}`);
@@ -542,7 +594,7 @@
           card.setAttribute('data-category', catSlug);
           card.className = 'project-card group relative block h-72 rounded-3xl overflow-hidden cursor-pointer shadow-lg border border-line';
           card.innerHTML = `
-            <img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(proj.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+            <img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(imageAlt)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
             <div class="absolute inset-0 bg-gradient-to-t from-abyss/90 via-abyss/25 to-transparent"></div>
             <span class="absolute top-4 left-4 bg-accent text-onaccent text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">${escapeHtml(catLabel)}</span>
             ${mediaBadge}
@@ -567,6 +619,7 @@
 
         grid.prepend(fragment);
         applyGalleryFilter(activeFilter);
+        injectGallerySchema(data.items);
       })
       .catch(() => { applyGalleryFilter(activeFilter); });
 
