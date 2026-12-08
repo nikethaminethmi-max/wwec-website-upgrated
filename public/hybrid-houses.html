@@ -23,9 +23,10 @@
 <link rel="icon" type="image/png" sizes="48x48" href="/pictures/logo.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/pictures/logo.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/pictures/logo.png">
-  
+
 <style>
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { overflow-x: clip; }
   #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; transform-origin: left; transform: scaleX(0);
               background: linear-gradient(90deg, #fbbf24, #f59e0b, #60a5fa); }
 
@@ -37,44 +38,19 @@
   @keyframes intro { to { opacity: 1; transform: none; } }
   .orb { position: absolute; border-radius: 9999px; filter: blur(64px); pointer-events: none; animation: drift 14s ease-in-out infinite alternate; }
   @keyframes drift { to { transform: translate(40px, -30px) scale(1.15); } }
-  .float-a { animation: floaty 6s ease-in-out infinite; }
-  @keyframes floaty { 50% { transform: translateY(-10px); } }
-  .shine { position: relative; overflow: hidden; }
-  .shine::after { content: ""; position: absolute; inset: 0; transform: translateX(-120%) skewX(-20deg);
-                  background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent); animation: shine 3.5s ease-in-out infinite; }
-  @keyframes shine { 60%, 100% { transform: translateX(120%) skewX(-20deg); } }
 
-  /* Scroll reveal (wrapper is observed; children animate) */
-  .reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); transition-delay: var(--d, 0ms); }
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); transition-delay: var(--d, 0ms); }
   .reveal.in { opacity: 1; transform: none; }
-  .slide { opacity: 0; transform: translateX(var(--x, 40px)); transition: opacity .9s cubic-bezier(.16,1,.3,1) .25s, transform .9s cubic-bezier(.16,1,.3,1) .25s; }
-  .in .slide { opacity: 1; transform: none; }
 
-  /* Method images uncover from one side */
-  .tile img { transition: transform 1s cubic-bezier(.16,1,.3,1); }
-  .tile:hover img { transform: scale(1.08); }
-  .tile img.uncover { clip-path: inset(0 100% 0 0); transition: clip-path 1.2s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1); }
-  .tile.flip img.uncover { clip-path: inset(0 0 0 100%); }
-  .tile.in img.uncover { clip-path: inset(0); }
-
-  /* Gold rule under each title grows in */
-  .rule { height: 3px; width: 0; background: #f59e0b; border-radius: 9999px; transition: width 1s cubic-bezier(.16,1,.3,1) .6s; }
-  .in .rule { width: 3.5rem; }
-
-  /* Link arrow nudge */
-  .more span { display: inline-block; transition: transform .3s; }
-  .more:hover span { transform: translateX(6px); }
-
-  /* Method switcher pills */
-  .pill { transition: background .3s, color .3s, border-color .3s; }
-  .pill.on { background: var(--pill-on, #f59e0b); color: #0f172a; border-color: transparent; }
+  /* Card image hover */
+  .tile img { transition: transform .9s cubic-bezier(.16,1,.3,1); }
+  .tile:hover img { transform: scale(1.06); }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
-    .word > span, .intro, .reveal, .slide { opacity: 1; transform: none; }
-    .tile img.uncover { clip-path: none; }
-    .rule { width: 3.5rem; }
+    .word > span, .intro, .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
@@ -83,12 +59,12 @@
 <div id="progress"></div>
 
 <!-- ====================== HEADER ====================== -->
-<header class="sticky top-0 z-50 px-3 sm:px-5 pt-3">
+<header class="sticky top-0 z-50 px-3 sm:px-5 pt-2.5 sm:pt-3">
   <div class="max-w-7xl mx-auto">
-    <div class="bg-surface border border-line rounded-full shadow-lg pl-4 pr-2 h-16 flex items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-2.5" aria-label="WWEC home">
-        <img src="pictures/logo.png" alt="WWEC logo" class="h-9 w-auto object-contain" onerror="this.style.display='none'">
-        <span class="font-display font-bold text-lg tracking-tight hidden sm:inline">WWEC</span>
+    <div class="bg-surface/95 backdrop-blur border border-line rounded-full shadow-lg pl-3.5 sm:pl-4 pr-2 h-15 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <a href="index.html" class="flex items-center gap-2 shrink-0" aria-label="WWEC home">
+        <img src="pictures/logo.png" alt="WWEC logo" class="h-8 sm:h-9 w-auto object-contain" onerror="this.style.display='none'">
+        <span class="font-display font-bold text-base sm:text-lg tracking-tight">WWEC</span>
       </a>
 
       <nav class="hidden lg:flex items-center gap-1" aria-label="Main">
@@ -109,7 +85,7 @@
         <a href="constructions.html" class="px-4 py-2 rounded-full text-sm font-medium transition bg-deep text-white" aria-current="page">Constructions</a>
         <a href="apartments.html" class="px-4 py-2 rounded-full text-sm font-medium transition text-muted hover:text-ink">Developments</a>
         <div class="relative group">
-          <a href="gallery.html" class="px-4 py-2 rounded-full text-sm font-medium transition text-muted hover:text-ink">Gallery <span class="text-[10px]">▾</span></a>
+          <a href="gallery.html" class="px-4 py-2 rounded-full text-sm font-medium transition text-muted hover:text-ink inline-flex items-center gap-1">Gallery <span class="text-[10px]">▾</span></a>
           <div class="absolute left-0 top-full pt-3 hidden group-hover:block group-focus-within:block">
             <div class="w-60 bg-surface border border-line rounded-2xl shadow-xl p-2">
               <a href="gallery.html?filter=architectural" class="block px-4 py-2.5 rounded-xl text-sm text-muted hover:bg-mint hover:text-ink transition">Architectural Design</a>
@@ -122,115 +98,178 @@
         <a href="contact.html" class="px-4 py-2 rounded-full text-sm font-medium transition text-muted hover:text-ink">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="w-10 h-10 rounded-full border border-line flex items-center justify-center text-ink hover:border-accent transition">
           <svg class="icon-moon w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
           <svg class="icon-sun w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>
         </button>
+        <a href="https://portal.wwconstruct.lk" data-fund-portal target="_blank" rel="noopener noreferrer" class="fund-portal-btn hidden md:inline-flex font-semibold text-xs px-4 h-10 items-center rounded-full">
+          <span>Fund Portal</span>
+          <span aria-hidden="true">↗</span>
+        </a>
         <a href="contact.html" class="hidden sm:inline-flex bg-accent hover:bg-accentDark text-onaccent font-semibold text-sm px-5 h-10 items-center rounded-full transition">Get a Quote</a>
-        <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden w-10 h-10 rounded-full border border-line flex items-center justify-center">
+        <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden w-10 h-10 rounded-full border border-line flex items-center justify-center text-ink hover:border-accent transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden lg:hidden mt-2 bg-surface border border-line rounded-3xl shadow-xl px-6 py-4">
-      <a href="index.html" class="block py-2.5 text-sm font-medium text-ink">Home</a>
-      <a href="about.html" class="block py-2.5 text-sm font-medium text-ink">About</a>
-      <a href="constructions.html" class="block py-2.5 text-sm font-medium text-gt" aria-current="page">Constructions</a>
-      <a href="apartments.html" class="block py-2.5 text-sm font-medium text-ink">Developments</a>
-      <a href="gallery.html" class="block py-2.5 text-sm font-medium text-ink">Gallery</a>
-      <a href="contact.html" class="block py-2.5 text-sm font-medium text-ink">Contact</a>
-      <p class="pt-3 pb-1 text-[11px] uppercase tracking-widest text-muted">Services</p>
-      <a href="building-solutions.html" class="block py-2 text-sm text-muted">Building Solutions</a>
-      <a href="manufacturing.html" class="block py-2 text-sm text-muted">Manufacturing</a>
-      <a href="professional-services.html" class="block py-2 text-sm text-muted">Professional Services</a>
-      <a href="development-support.html" class="block py-2 text-sm text-muted">Development &amp; Support</a>
-      <a href="engineering-solutions.html" class="block py-2 text-sm text-muted">Engineering Solutions</a>
-      <a href="contact.html" class="mt-3 mb-1 w-full inline-flex items-center justify-center bg-accent hover:bg-accentDark text-onaccent font-semibold text-sm px-6 py-3.5 rounded-full transition">Get a Quote</a>
+    <div id="mobile-menu" class="hidden lg:hidden mt-2 bg-surface border border-line rounded-3xl shadow-xl px-5 py-4 space-y-1 max-h-[80vh] overflow-y-auto">
+      <a href="index.html" class="block py-2.5 px-3 rounded-xl text-sm font-medium text-ink hover:bg-mint transition">Home</a>
+      <a href="about.html" class="block py-2.5 px-3 rounded-xl text-sm font-medium text-ink hover:bg-mint transition">About</a>
+      <a href="constructions.html" class="block py-2.5 px-3 rounded-xl text-sm font-semibold bg-mint text-gt" aria-current="page">Constructions</a>
+      <a href="apartments.html" class="block py-2.5 px-3 rounded-xl text-sm font-medium text-ink hover:bg-mint transition">Developments</a>
+      <a href="gallery.html" class="block py-2.5 px-3 rounded-xl text-sm font-medium text-ink hover:bg-mint transition">Gallery</a>
+      <a href="contact.html" class="block py-2.5 px-3 rounded-xl text-sm font-medium text-ink hover:bg-mint transition">Contact</a>
+      <p class="pt-3 pb-1 px-3 text-[11px] font-semibold uppercase tracking-widest text-muted">Services</p>
+      <a href="building-solutions.html" class="block py-2 px-3 rounded-xl text-sm text-muted hover:bg-mint hover:text-ink transition">Building Solutions</a>
+      <a href="manufacturing.html" class="block py-2 px-3 rounded-xl text-sm text-muted hover:bg-mint hover:text-ink transition">Manufacturing</a>
+      <a href="professional-services.html" class="block py-2 px-3 rounded-xl text-sm text-muted hover:bg-mint hover:text-ink transition">Professional Services</a>
+      <a href="development-support.html" class="block py-2 px-3 rounded-xl text-sm text-muted hover:bg-mint hover:text-ink transition">Development &amp; Support</a>
+      <a href="engineering-solutions.html" class="block py-2 px-3 rounded-xl text-sm text-muted hover:bg-mint hover:text-ink transition">Engineering Solutions</a>
+      <a href="https://portal.wwconstruct.lk" data-fund-portal target="_blank" rel="noopener noreferrer" class="fund-portal-btn mt-3 w-full inline-flex items-center justify-center font-semibold text-sm px-6 py-3 rounded-full">
+        <span>Fund Portal</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+      <a href="contact.html" class="mt-2 mb-1 w-full inline-flex items-center justify-center bg-accent hover:bg-accentDark text-onaccent font-semibold text-sm px-6 py-3.5 rounded-full transition shadow-sm">Get a Quote</a>
     </div>
   </div>
 </header>
 
 <main>
 
-<section class="max-w-7xl mx-auto px-5 sm:px-8 pt-8">
-  <div class="relative overflow-hidden rounded-[2.5rem] bg-deep text-white shadow-2xl p-8 md:p-14 lg:p-16">
-    <div class="orb -right-24 -top-24 w-96 h-96 bg-amber-500/25"></div>
-    <div class="orb -left-24 -bottom-24 w-96 h-96 bg-blue-500/25" style="animation-delay:-6s"></div>
-    <div class="relative z-10 grid lg:grid-cols-12 gap-12 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <nav aria-label="Breadcrumb" class="intro inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-xs text-white/90 font-medium">
+<!-- ====================== HERO ====================== -->
+<section class="max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8">
+  <div class="relative overflow-hidden rounded-[1.75rem] sm:rounded-[2.5rem] bg-deep text-white shadow-2xl p-6 sm:p-12 lg:p-16">
+    <div class="orb -right-24 -top-24 w-72 sm:w-96 h-72 sm:h-96 bg-amber-500/25"></div>
+    <div class="orb -left-24 -bottom-24 w-72 sm:w-96 h-72 sm:h-96 bg-blue-500/25" style="animation-delay:-6s"></div>
+    <div class="relative z-10 grid lg:grid-cols-12 gap-8 sm:gap-12 items-center">
+      <div class="lg:col-span-7 space-y-4 sm:space-y-6">
+        <nav aria-label="Breadcrumb" class="intro inline-flex flex-wrap items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-[11px] sm:text-xs text-white/90 font-medium">
           <a href="index.html" class="hover:text-amber-300 transition">Home</a><span>/</span><a href="constructions.html" class="hover:text-amber-300 transition">Constructions</a><span>/</span><span class="text-amber-300">Hybrid</span>
         </nav>
-        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight" aria-label="Hybrid Houses"><span class="word" aria-hidden="true"><span style="--i:0">Hybrid</span></span> <span class="word" aria-hidden="true"><span style="--i:1">Houses</span></span></h1>
-        <p class="intro text-white/75 text-base sm:text-lg leading-relaxed max-w-xl" style="--d:700ms">The power of steel and concrete.</p>
-        <div class="intro flex flex-wrap gap-4 pt-2" style="--d:850ms">
-          <a href="contact.html" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-sm px-7 py-3.5 rounded-full transition shadow-lg">Get a Quote</a>
-          <a href="constructions.html#methods" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm px-7 py-3.5 rounded-full transition backdrop-blur-md">All methods</a>
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight" aria-label="Hybrid Houses">
+          <span class="word" aria-hidden="true"><span style="--i:0">Hybrid</span></span>
+          <span class="word" aria-hidden="true"><span style="--i:1">Houses</span></span>
+        </h1>
+        <p class="intro text-white/75 text-sm sm:text-lg leading-relaxed max-w-xl" style="--d:700ms">
+          The power of steel and concrete—combining galvanized steel frames with precast concrete elements for lightness, solidity, speed, and design flexibility in one build.
+        </p>
+        <div class="intro flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 pt-2" style="--d:850ms">
+          <a href="contact.html" class="w-full sm:w-auto text-center justify-center bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-sm px-7 py-3.5 rounded-full transition shadow-lg">Get a Quote</a>
+          <a href="#hybrid-structure" class="w-full sm:w-auto text-center justify-center bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm px-7 py-3.5 rounded-full transition backdrop-blur-md">See Structure</a>
         </div>
       </div>
       <div class="intro lg:col-span-5" style="--d:300ms">
-        <div class="overflow-hidden rounded-[2rem] shadow-2xl border-4 border-white/10 aspect-[4/3]">
-          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80" alt="Hybrid Houses" class="w-full h-full object-cover">
+        <div class="overflow-hidden rounded-2xl sm:rounded-[2rem] shadow-2xl border-2 sm:border-4 border-white/10 aspect-[4/3]">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80" alt="Completed modern Hybrid House" class="w-full h-full object-cover">
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="max-w-7xl mx-auto px-5 sm:px-8 mt-20 reveal">
+<!-- ====================== ABOUT & BENEFITS ====================== -->
+<section class="max-w-7xl mx-auto px-4 sm:px-8 mt-14 sm:mt-20 reveal">
   <div class="max-w-3xl">
-    <h2 class="font-display text-3xl md:text-4xl font-bold leading-tight mb-4">About this method</h2>
-    <p class="text-muted text-lg leading-relaxed">Hybrid houses combine galvanized steel frames with precast concrete elements, so you get the lightness of steel and the solidity of concrete in one build.</p>
+    <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold leading-tight mb-3 sm:mb-4">About this method</h2>
+    <p class="text-muted text-base sm:text-lg leading-relaxed">
+      Hybrid houses combine galvanized steel frames with precast concrete elements, so you get the lightness of steel and the solidity of concrete in one build.
+    </p>
   </div>
-  <div class="grid md:grid-cols-2 gap-6 mt-10">
-    <div class="rounded-[2rem] border border-line bg-surface p-8">
-      <h3 class="font-display text-xl font-bold mb-4">Best suited for</h3>
-      <ul class="space-y-3 text-muted leading-relaxed"><li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Homes that need open, flexible floor plans</span></li>
-<li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Plots where a lighter structure helps</span></li>
-<li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Owners who want a quick, strong build</span></li>
-<li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Projects that may be extended later</span></li></ul>
+
+  <div class="grid md:grid-cols-2 gap-5 sm:gap-6 mt-8 sm:mt-10">
+    <div class="rounded-3xl sm:rounded-[2rem] border border-line bg-surface p-6 sm:p-8">
+      <h3 class="font-display text-lg sm:text-xl font-bold mb-4">Best suited for</h3>
+      <ul class="space-y-3 text-sm sm:text-base text-muted leading-relaxed">
+        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Homes that need open, flexible floor plans</span></li>
+        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Plots where a lighter structure helps</span></li>
+        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Owners who want a quick, strong build</span></li>
+        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Projects that may be extended later</span></li>
+      </ul>
     </div>
-    <div class="rounded-[2rem] border border-line bg-surface p-8">
-      <h3 class="font-display text-xl font-bold mb-4">What you get</h3>
-      <ul class="space-y-3 text-muted leading-relaxed"><li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Galvanized steel frame for strength and resistance to rust</span></li>
-<li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Precast concrete elements for walls and finishes</span></li>
-<li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>A balance of speed, durability and design freedom</span></li>
-<li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Structure that can be adapted as needs change</span></li></ul>
+    <div class="rounded-3xl sm:rounded-[2rem] border border-line bg-surface p-6 sm:p-8">
+      <h3 class="font-display text-lg sm:text-xl font-bold mb-4">What you get</h3>
+      <ul class="space-y-3 text-sm sm:text-base text-muted leading-relaxed">
+        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Galvanized steel frame for strength and resistance to rust</span></li>
+        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Precast concrete elements for walls and finishes</span></li>
+        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>A balance of speed, durability and design freedom</span></li>
+        <li class="flex gap-3"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span><span>Structure that can be adapted as needs change</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="max-w-7xl mx-auto px-5 sm:px-8 mt-20 reveal">
-  <h2 class="font-display text-2xl md:text-3xl font-bold mb-6">Other ways we build</h2>
-  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <a href="mobile-houses.html" class="group block rounded-2xl border border-line bg-surface p-5 hover:border-accent transition">
-        <p class="font-display font-bold text-lg group-hover:text-gt transition">Mobile Houses</p>
-        <p class="text-sm text-muted mt-1">Freedom to move, flexibility to live.</p>
-      </a>
-      <a href="prefabricated-houses.html" class="group block rounded-2xl border border-line bg-surface p-5 hover:border-accent transition">
-        <p class="font-display font-bold text-lg group-hover:text-gt transition">Prefabricated Concrete Houses</p>
-        <p class="text-sm text-muted mt-1">Strength through precision.</p>
-      </a>
-      <a href="conventional-houses.html" class="group block rounded-2xl border border-line bg-surface p-5 hover:border-accent transition">
-        <p class="font-display font-bold text-lg group-hover:text-gt transition">Conventional Houses</p>
-        <p class="text-sm text-muted mt-1">Turning your dream home into reality.</p>
-      </a>
-      <a href="real-estate-development.html" class="group block rounded-2xl border border-line bg-surface p-5 hover:border-accent transition">
-        <p class="font-display font-bold text-lg group-hover:text-gt transition">Real Estate Development</p>
-        <p class="text-sm text-muted mt-1">Creating value through large-scale development.</p>
-      </a>
+<!-- ====================== STEEL + CONCRETE VISUAL SHOWCASE ====================== -->
+<section id="hybrid-structure" class="max-w-7xl mx-auto px-4 sm:px-8 mt-14 sm:mt-20 reveal">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <div class="max-w-2xl">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest text-gt mb-2">Structural Synergy</span>
+      <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">Steel framing meets concrete permanence</h2>
+      <p class="text-muted text-sm sm:text-base leading-relaxed mt-2">
+        Precision structural steel skeletons support clean spatial spans and future extensions, paired with solid concrete finishes for lasting comfort.
+      </p>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <article class="tile rounded-3xl sm:rounded-[2rem] border border-line bg-surface overflow-hidden shadow-sm hover:border-accent transition flex flex-col">
+      <div class="overflow-hidden aspect-[16/10]">
+        <img src="pictures/hybrid.jpg" alt="Multi-level structural steel framing erected on site for a Hybrid House" class="w-full h-full object-cover" loading="lazy">
+      </div>
+      <div class="p-6 sm:p-7 flex-grow">
+        <h3 class="font-display text-lg sm:text-xl font-bold mb-2">Engineered Multi-Level Steel Skeleton</h3>
+        <p class="text-muted text-sm leading-relaxed">
+          Clean, high-strength structural framing provides open interior spans, fast erection, and adaptability for multi-storey living or future additions.
+        </p>
+      </div>
+    </article>
+
+    <article class="tile rounded-3xl sm:rounded-[2rem] border border-line bg-surface overflow-hidden shadow-sm hover:border-accent transition flex flex-col">
+      <div class="overflow-hidden aspect-[16/10]">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80" alt="Finished modern Hybrid House exterior with outdoor living area" class="w-full h-full object-cover" loading="lazy">
+      </div>
+      <div class="p-6 sm:p-7 flex-grow">
+        <h3 class="font-display text-lg sm:text-xl font-bold mb-2">Finished Architectural Living</h3>
+        <p class="text-muted text-sm leading-relaxed">
+          Combined with concrete elements and modern finishes, the structure delivers a sturdy, comfortable home ready for everyday living.
+        </p>
+      </div>
+    </article>
   </div>
 </section>
 
-<section class="max-w-7xl mx-auto px-5 sm:px-8 mt-20 reveal">
-  <div class="relative overflow-hidden rounded-[2rem] bg-accent text-onaccent px-8 py-14 md:px-16 md:py-16 flex flex-col md:flex-row md:items-center justify-between gap-8 shadow-xl">
+<!-- ====================== OTHER METHODS ====================== -->
+<section class="max-w-7xl mx-auto px-4 sm:px-8 mt-14 sm:mt-20 reveal">
+  <h2 class="font-display text-xl sm:text-2xl md:text-3xl font-bold mb-5 sm:mb-6">Other ways we build</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+    <a href="mobile-houses.html" class="group block rounded-2xl border border-line bg-surface p-5 hover:border-accent transition">
+      <p class="font-display font-bold text-base sm:text-lg group-hover:text-gt transition">Mobile Houses</p>
+      <p class="text-sm text-muted mt-1">Freedom to move, flexibility to live.</p>
+    </a>
+    <a href="prefabricated-houses.html" class="group block rounded-2xl border border-line bg-surface p-5 hover:border-accent transition">
+      <p class="font-display font-bold text-base sm:text-lg group-hover:text-gt transition">Prefabricated Concrete Houses</p>
+      <p class="text-sm text-muted mt-1">Strength through precision.</p>
+    </a>
+    <a href="conventional-houses.html" class="group block rounded-2xl border border-line bg-surface p-5 hover:border-accent transition">
+      <p class="font-display font-bold text-base sm:text-lg group-hover:text-gt transition">Conventional Houses</p>
+      <p class="text-sm text-muted mt-1">Turning your dream home into reality.</p>
+    </a>
+    <a href="real-estate-development.html" class="group block rounded-2xl border border-line bg-surface p-5 hover:border-accent transition">
+      <p class="font-display font-bold text-base sm:text-lg group-hover:text-gt transition">Real Estate Development</p>
+      <p class="text-sm text-muted mt-1">Creating value through large-scale development.</p>
+    </a>
+  </div>
+</section>
+
+<!-- ====================== CTA ====================== -->
+<section class="max-w-7xl mx-auto px-4 sm:px-8 mt-14 sm:mt-20 reveal">
+  <div class="relative overflow-hidden rounded-3xl sm:rounded-[2rem] bg-accent text-onaccent px-6 py-10 sm:px-16 sm:py-16 flex flex-col md:flex-row md:items-center justify-between gap-6 sm:gap-8 shadow-xl">
     <div class="relative max-w-xl">
-      <h2 class="font-display text-3xl md:text-4xl font-bold mb-3 text-slate-950">Interested in hybrid houses?</h2>
-      <p class="text-slate-900/80">Tell us about your land and budget, and we'll prepare a quote.</p>
+      <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold mb-2.5 sm:mb-3 text-slate-950">Interested in hybrid houses?</h2>
+      <p class="text-sm sm:text-base text-slate-900/80">Tell us about your land and project plans, and we'll prepare a quote.</p>
     </div>
-    <a href="contact.html" class="relative shrink-0 inline-flex items-center gap-2 bg-deep text-white font-bold text-sm px-7 py-4 rounded-full hover:bg-abyss transition shadow-md">Get a Quote →</a>
+    <a href="contact.html" class="relative w-full md:w-auto justify-center shrink-0 inline-flex items-center gap-2 bg-deep text-white font-bold text-sm px-7 py-4 rounded-full hover:bg-abyss transition shadow-md">Get a Quote →</a>
   </div>
 </section>
 
@@ -338,6 +377,12 @@
             Contact Us
           </a>
         </li>
+        <li>
+          <a href="https://portal.wwconstruct.lk" data-fund-portal target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-accent hover:text-white hover:translate-x-0.5 transition duration-200">
+            <span>Fund Portal</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
       </ul>
     </div>
 
@@ -421,7 +466,6 @@
   </div>
 </footer>
 
-<script src="main.js"></script>
 <script src="main.js"></script>
 <script>
   const bar = document.getElementById('progress');
