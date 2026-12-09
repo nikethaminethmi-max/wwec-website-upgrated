@@ -182,7 +182,7 @@ The project includes Vercel deployment configuration.
 
 Live deployment:
 
-https://wwec-website-upgrated.vercel.app/
+wwec-website-upgrated-finale.vercel.app
 
 ## 🏢 Company Information
 
