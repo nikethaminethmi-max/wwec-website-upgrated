@@ -1,6 +1,6 @@
 (function () {
   // Fund Portal link configuration
-  var FUND_PORTAL_URL = 'https://portal.wwconstruct.lk'; // Replace with your live fund management URL
+  var FUND_PORTAL_URL = 'https://wwec-fund-management-system.wwconstructportal.workers.dev'; 
   document.querySelectorAll('[data-fund-portal]').forEach(function (link) {
     link.href = FUND_PORTAL_URL;
   });
