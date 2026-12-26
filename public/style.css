@@ -115,3 +115,61 @@ h1, h2, h3, h4 { font-family: 'Sora', sans-serif; letter-spacing: -0.02em; }
   .fund-portal-btn { transition: none; }
   .fund-portal-btn:hover { transform: none; }
 }
+
+/* WWEC Preloader */
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background-color: var(--deep); /* #14284B in light mode, #0F1D3A in dark mode */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-text {
+  font-family: 'Cinzel', Georgia, serif;
+  color: var(--accent); /* #D4A52E in light mode, #D9AE45 in dark mode */
+  font-size: clamp(1.1rem, 3vw, 2.2rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.loader-bar-track {
+  width: 240px;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.loader-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 35%;
+  background-color: var(--accent);
+  animation: slideLoader 1.6s ease-in-out infinite;
+}
+
+@keyframes slideLoader {
+  0% { left: -35%; }
+  100% { left: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-bar-fill { animation: none; width: 100%; }
+  #preloader { transition: none; }
+}
