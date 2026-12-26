@@ -79,6 +79,14 @@
 <body class="font-sans bg-bg text-ink antialiased">
 <div id="progress"></div>
 
+<!-- WWEC Preloader -->
+<div id="preloader">
+  <div class="loader-text">World Wide Engineering & Constructions</div>
+  <div class="loader-bar-track">
+    <div class="loader-bar-fill"></div>
+  </div>
+</div>
+
 <!-- ====================== HEADER ====================== -->
 <header class="sticky top-0 z-50 px-3 sm:px-5 pt-3">
   <div class="max-w-7xl mx-auto">
@@ -621,6 +629,16 @@ Combining modern technology, engineering expertise, and quality craftsmanship, w
       card.style.setProperty('--x', `${e.clientX - r.left}px`);
       card.style.setProperty('--y', `${e.clientY - r.top}px`);
     });
+  });
+</script>
+  <script>
+  window.addEventListener('load', () => {
+    const preloader = document.getElementById('preloader');
+    if (preloader) {
+      setTimeout(() => {
+        preloader.classList.add('hidden');
+      }, 1200);
+    }
   });
 </script>
 </body>
